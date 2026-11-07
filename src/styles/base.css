@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #183b37;
+  --color-paper: #f8f7f2;
+  --color-accent: #b94f2d;
+}
+
+:root {
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  color: #183b37;
+  background: #f8f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+a { color: inherit; text-underline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .7; }
+:focus-visible { outline: 3px solid #b94f2d; outline-offset: 4px; }
+main:focus { outline: none; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 500; }
+.brand { display: inline-flex; gap: 10px; align-items: center; font-size: 25px; font-weight: 700; letter-spacing: -1px; }
+.brand-dot { color: #b94f2d; }
+.brand-light { color: #fffdf4; }
+.brand-light .brand-dot { color: #f4b888; }
+.eyebrow, .section-index { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
+.eyebrow { color: #586961; }
+.intro { color: #59655f; line-height: 1.7; font-size: 15px; }
+.button { border: 0; padding: 15px 20px; border-radius: 5px; font-weight: 600; }
+.button-primary { background: #174a40; color: #fff; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.button-primary:hover:not(:disabled) { background: #10382f; }
+.button-primary span { font-size: 21px; }
+.button-secondary { border: 1px solid #c7d1c8; background: transparent; padding: 9px 16px; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; background: #fff; color: #183b37; padding: 12px; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.text-link { display: inline-block; font-weight: 600; margin-top: 28px; }
+.pending-label { display: inline-block; background: #f1e7d9; color: #765123; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color .15s, background .15s; }
+}

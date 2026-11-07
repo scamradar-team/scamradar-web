@@ -1,0 +1,12 @@
+# Estilos
+
+- `base.css`: integra Tailwind, define colores del tema, tipografía del sistema,
+  botones, foco visible, enlace de salto, marca y etiquetas de estado.
+- `access.css`: composición de acceso en dos columnas, formularios y estados;
+  se convierte en una columna en pantallas de hasta 800 px.
+- `workspace.css`: cabecera, navegación activa, contenedor y rutas pendientes;
+  adapta navegación y enlaces al ancho disponible.
+
+Importados por `main.tsx`; las clases conectan componentes y páginas sin recursos
+remotos. Contraste, ayudas de formulario y foco son parte de la interfaz base.
+Se respeta la preferencia de movimiento reducido.
