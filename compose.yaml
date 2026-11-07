@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      target: development
+    environment:
+      VITE_GRAPHQL_URL: ${VITE_GRAPHQL_URL:-http://localhost:3000/graphql}
+    ports:
+      - "127.0.0.1:5173:5173"

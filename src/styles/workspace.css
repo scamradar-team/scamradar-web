@@ -1,0 +1,24 @@
+.app-layout { min-height: 100dvh; display: flex; flex-direction: column; }
+.app-header { display: flex; gap: 38px; align-items: center; padding: 24px 6%; border-bottom: 1px solid #d7ddd2; }
+.app-header > a { text-decoration: none; }
+.app-header nav { display: flex; gap: 26px; margin-left: auto; font-size: 13px; }
+.app-header nav a { text-decoration: none; color: #586961; padding: 10px 0; border-bottom: 2px solid transparent; }
+.app-header nav a[aria-current='page'] { color: #174a40; border-color: #174a40; font-weight: 700; }
+.workspace { width: min(1100px, 88%); margin: 0 auto; flex: 1; }
+.workspace-intro, .pending-page { padding: 70px 0; }
+.workspace-intro h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 5vw, 64px); letter-spacing: -2px; line-height: 1.1; margin: 24px 0; }
+.workspace-intro > p { max-width: 560px; }
+.workspace-options { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+.workspace-options > a { display: block; text-decoration: none; border-top: 1px solid #9faea3; padding: 26px 0; }
+.workspace-options h2 { display: flex; justify-content: space-between; gap: 15px; font-size: 22px; letter-spacing: -.6px; margin: 17px 0 12px; }
+.workspace-options p { font-size: 14px; color: #59655f; margin-bottom: 20px; }
+.workspace-footer { border-top: 1px solid #d7ddd2; padding: 22px 6%; color: #626d61; font-size: 11px; line-height: 1.8; }
+.pending-page { max-width: 640px; margin: auto; }
+.pending-page h1 { font-size: 38px; letter-spacing: -1px; margin: 20px 0; }
+@media (max-width: 800px) {
+  .app-header { flex-wrap: wrap; gap: 20px; padding: 20px 6%; }
+  .app-header nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 12px; }
+  .app-header > button { margin-left: auto; }
+  .workspace-options { grid-template-columns: 1fr; gap: 10px; }
+  .workspace-intro, .pending-page { padding-top: 45px; }
+}
