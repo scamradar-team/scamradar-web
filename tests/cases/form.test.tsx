@@ -1,0 +1,82 @@
+import { fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import { jsonResponse } from '../helpers';
+import { renderCaseApp, resultFixture } from './helpers';
+
+it('muestra errores accesibles, enfoca el primero y no envía entrada vacía', async () => {
+  const user = userEvent.setup();
+  const { fetcher } = renderCaseApp();
+  await user.click(screen.getByRole('button', { name: /Evaluar oferta/ }));
+  expect(screen.getByLabelText('Texto de la oferta')).toHaveFocus();
+  expect(screen.getByLabelText('Texto de la oferta')).toHaveAttribute('aria-invalid', 'true');
+  expect(screen.getByRole('alert')).toHaveTextContent('Revisa los campos');
+  expect(fetcher).not.toHaveBeenCalled();
+  await user.type(screen.getByLabelText('Texto de la oferta'), 'Oferta');
+  expect(screen.getByLabelText('Texto de la oferta')).toHaveAttribute('aria-invalid', 'false');
+});
+it('crea con teclado y vuelve a consultar el caso por el identificador devuelto', async () => {
+  const user = userEvent.setup();
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (_url, options) => {
+    const operation = JSON.parse(String(options?.body));
+    return jsonResponse({ data: operation.operationName === 'CreateCase' ? { createCase: { id: 'case-test' } } : resultFixture });
+  });
+  renderCaseApp('/cases/new', fetcher);
+  screen.getByLabelText('Texto de la oferta').focus();
+  await user.keyboard('Oferta de prueba');
+  await user.tab();
+  expect(screen.getByLabelText('Vendedor declarado')).toHaveFocus();
+  await user.keyboard('Vendedor de prueba');
+  await user.tab();
+  expect(screen.getByLabelText('Enlace de la oferta (opcional)')).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(await screen.findByRole('heading', { name: 'La oferta, a la vista.' })).toBeVisible();
+  expect(screen.getByText(/Identificador del caso/)).toHaveTextContent('case-test');
+  expect(screen.getByText(/Esto no garantiza que la oferta sea segura/)).toBeVisible();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  const created = JSON.parse(String(fetcher.mock.calls[0][1]?.body));
+  const retrieved = JSON.parse(String(fetcher.mock.calls[1][1]?.body));
+  expect(created.variables).toEqual({ input: { offerText: 'Oferta de prueba', declaredSeller: 'Vendedor de prueba' } });
+  expect(retrieved.variables).toEqual({ id: 'case-test' });
+  expect(new Headers(fetcher.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer TOKEN_FICTICIO_DE_PRUEBA');
+});
+it('rechaza enlaces con credenciales sin solicitar al servicio', async () => {
+  const user = userEvent.setup();
+  const { fetcher } = renderCaseApp();
+  await user.type(screen.getByLabelText('Texto de la oferta'), 'Oferta');
+  await user.type(screen.getByLabelText('Vendedor declarado'), 'Vendedor');
+  await user.type(screen.getByLabelText('Enlace de la oferta (opcional)'), 'https://user:pass@example.test');
+  await user.click(screen.getByRole('button', { name: /Evaluar oferta/ }));
+  expect(screen.getByLabelText('Enlace de la oferta (opcional)')).toHaveFocus();
+  expect(screen.getByText(/sin credenciales/)).toBeVisible();
+  expect(fetcher).not.toHaveBeenCalled();
+});
+it('bloquea doble envío y conserva el formulario tras un error del servicio', async () => {
+  const user = userEvent.setup();
+  let finish!: (response: Response) => void;
+  const fetcher = vi.fn<typeof fetch>(() => new Promise((resolve) => { finish = resolve; }));
+  renderCaseApp('/cases/new', fetcher);
+  await user.type(screen.getByLabelText('Texto de la oferta'), 'Oferta');
+  await user.type(screen.getByLabelText('Vendedor declarado'), 'Vendedor');
+  await user.click(screen.getByRole('button', { name: /Evaluar oferta/ }));
+  expect(screen.getByRole('button', { name: /Registrando oferta/ })).toBeDisabled();
+  expect(screen.getByRole('status')).toHaveTextContent('guardamos');
+  fireEvent.submit(screen.getByLabelText('Texto de la oferta').closest('form')!);
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  finish(jsonResponse({ errors: [{ message: 'DETALLE_INTERNO', extensions: { code: 'SERVICE_UNAVAILABLE' } }] }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Inténtalo más tarde');
+  expect(screen.getByLabelText('Texto de la oferta')).toHaveValue('Oferta');
+  expect(screen.queryByText('DETALLE_INTERNO')).not.toBeInTheDocument();
+  await user.type(screen.getByLabelText('Texto de la oferta'), ' corregida');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+it('un fallo de red no dispara reintentos automáticos', async () => {
+  const user = userEvent.setup();
+  const fetcher = vi.fn<typeof fetch>().mockRejectedValue(new Error('dato privado'));
+  renderCaseApp('/cases/new', fetcher);
+  await user.type(screen.getByLabelText('Texto de la oferta'), 'Oferta');
+  await user.type(screen.getByLabelText('Vendedor declarado'), 'Vendedor');
+  await user.click(screen.getByRole('button', { name: /Evaluar oferta/ }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('podría haberse registrado');
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});

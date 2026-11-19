@@ -8,8 +8,8 @@ URL es inválida. Importa los estilos globales. No exporta funciones.
 - `api/`: configuración GraphQL, transporte, documentos y traducción de errores.
 - `session/`: estado efímero recibido del servidor; sin lógica de cuentas o JWT.
 - `components/`: elementos visuales compartidos y contenedor con navegación.
-- `features/`: formulario de acceso y validación de presentación.
-- `pages/`: composición visual de acceso, inicio y secciones pendientes.
+- `features/`: formularios de acceso y oferta, validación de presentación y resultado inicial.
+- `pages/`: acceso, inicio, nuevo caso, consulta de resultado e historial pendiente.
 - `styles/`: tema, formularios, navegación y diseño adaptable.
 
 Flujo: formulario → módulo `api/access` → Apollo → BFF; respuesta de sesión →

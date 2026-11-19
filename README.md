@@ -5,9 +5,9 @@ Interfaz web desarrollada con React y TypeScript.
 Incluye navegación, formularios de registro/inicio de sesión, cliente Apollo y
 contenedor inicial. Se comunica exclusivamente con el BFF mediante GraphQL.
 
-Estado: interfaz de acceso preparada. Casos e historial son rutas pendientes,
-sin consultas, registros ni resultados simulados. El BFF necesita implementar las
-operaciones de acceso antes de verificar la integración real.
+Incluye sesiones reales y creación/consulta de casos privados mediante Apollo.
+Muestra identificador y resultado inicial recibido del servicio de análisis.
+El historial conserva su aviso pendiente.
 
 ## Arranque con Docker
 
@@ -69,7 +69,22 @@ Las rutas protegidas son navegación visual; la autorización efectiva correspon
 al BFF y a los servicios. Apollo no conserva resultados de acceso en caché.
 
 Rutas públicas: `/login`, `/register`. Contenedor con sesión: `/`.
-Rutas preparadas: `/cases/new`, `/cases/:caseId` y `/history`; todas muestran
-que su funcionalidad está pendiente. No se implementan cuentas en el navegador.
+Rutas de casos: `/cases/new` registra una oferta; `/cases/:caseId` recupera el
+caso y resultado. `/history` conserva el aviso pendiente. No se implementan cuentas
+ni reglas de riesgo en el navegador.
+
+El formulario envía offerText, declaredSeller y offerUrl opcional mediante
+CreateCaseInput. Tras confirmar el ID, consulta case(id) y analysis(caseId).
+La URL se muestra como texto; nunca se visita. La recuperación de errores de
+consulta es manual; una creación incierta no se reintenta automáticamente.
+Operaciones tipadas y campos: `src/api/cases.ts` y `src/api/README.md`.
+
+Para el recorrido real, configurar VITE_GRAPHQL_URL con la URL del BFF y permitir
+el origen del frontend en CORS_ORIGINS del BFF. El entorno conjunto reproducible
+está documentado en `scamradar-bff/docs/cases.md`. El 16 de noviembre de 2026 se
+verificó en navegador registro, creación y recuperación reales con PostgreSQL,
+resultado 40/MEDIUM, nueva consulta del mismo ID y caso 0/LOW con advertencia de
+seguridad. También se comprobó teclado y vista de 320 px sin desbordamiento.
+La validación Docker aprobó 74 pruebas, compilación y 97,43 % de líneas cubiertas.
 
 Se conserva la licencia MIT. No se agregan fuentes, imágenes o servicios externos.
