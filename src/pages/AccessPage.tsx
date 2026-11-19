@@ -31,7 +31,7 @@ export function AccessPage({ mode }: { mode: AccessMode }) {
           <p>ScamRadar orienta, no certifica seguridad. La ausencia de antecedentes no garantiza que una oferta sea segura.</p>
         </div>
       </div>
-      <footer className="access-footer">Casos e historial estarán disponibles en una próxima entrega.</footer>
+      <footer className="access-footer">Tu espacio para consultar ofertas con más contexto.</footer>
     </main>
   </div>;
 }

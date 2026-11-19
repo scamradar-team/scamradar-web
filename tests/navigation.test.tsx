@@ -18,8 +18,8 @@ it('entra al contenedor, navega rutas pendientes y sale sin persistir credencial
   await user.click(screen.getByRole('button', { name: /Iniciar sesión/ }));
   expect(await screen.findByRole('heading', { name: /Todo empieza/ })).toBeVisible();
   await user.click(screen.getByRole('link', { name: 'Nuevo caso' }));
-  expect(screen.getByText(/Todavía no permite registrar ni analizar ofertas/)).toBeVisible();
-  expect(document.title).toBe('Nuevo caso · Próximamente · ScamRadar');
+  expect(screen.getByRole('heading', { name: 'Mira la oferta con calma.' })).toBeVisible();
+  expect(document.title).toBe('Nueva oferta · ScamRadar');
   expect(screen.getByRole('main')).toHaveFocus();
   await user.click(screen.getByRole('link', { name: 'Historial' }));
   expect(screen.getByText(/Todavía no consulta ni muestra casos guardados/)).toBeVisible();

@@ -18,3 +18,21 @@
 
 Dependencias: Apollo Client, GraphQL y fetch. Contrato de referencia: GraphQL v1
 del BFF. No se duplican reglas de riesgo ni contratos de servicios internos.
+
+## Casos privados
+
+- `case-types.ts`: OfferInput define texto/vendedor/enlace opcional; CaseSummary
+  representa los campos públicos de caso; InitialAnalysis contiene resultado
+  inicial, banda, versión, fecha y reglas; CaseResult combina caso y análisis nullable.
+- `cases.ts`: CREATE_CASE es TypedDocumentNode con input CreateCaseInput y devuelve
+  id. GET_CASE_RESULT recibe id y obtiene case(id) con id, offerText, declaredSeller,
+  offerUrl, domain, status, createdAt, updatedAt y analysis(caseId) con id, caseId,
+  score, band, rulesVersion, completedAt y activatedRules {id description}.
+  createCase(client,input) retorna Promise<string> con ID confirmado o propaga
+  error; nunca añade propietario, rol o identidad a las variables.
+
+Estados CaseStatus: PENDING/ANALYZING/COMPLETED/FAILED; bandas LOW/MEDIUM/HIGH,
+siempre recibidos del BFF. Análisis null significa resultado aún no disponible.
+Errores: BAD_USER_INPUT, UNAUTHENTICATED, NOT_FOUND, SERVICE_UNAVAILABLE, TIMEOUT,
+RATE_LIMITED e INTERNAL_ERROR se presentan de forma saneada en features/cases.
+Los documentos consumen GraphQL v1; no se replican protos o reglas de analysis.

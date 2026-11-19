@@ -4,6 +4,8 @@ import { AppLayout } from '../components/AppLayout';
 import { AccessPage } from '../pages/AccessPage';
 import { PendingPage } from '../pages/PendingPage';
 import { WorkspacePage } from '../pages/WorkspacePage';
+import { NewCasePage } from '../pages/NewCasePage';
+import { CasePage } from '../pages/CasePage';
 import { useSession } from '../session/SessionProvider';
 
 function RequireSession() {
@@ -17,9 +19,9 @@ export function App() {
   useEffect(() => {
     const titles: Record<string, string> = {
       '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/': 'Inicio',
-      '/cases/new': 'Nuevo caso · Próximamente', '/history': 'Historial · Próximamente',
+      '/cases/new': 'Nueva oferta', '/history': 'Historial · Próximamente',
     };
-    document.title = `${titles[pathname] ?? 'Página no encontrada'} · ScamRadar`;
+    document.title = `${titles[pathname] ?? (pathname.startsWith('/cases/') ? 'Resultado del caso' : 'Página no encontrada')} · ScamRadar`;
     if (previousPath.current !== pathname) document.querySelector<HTMLElement>('main')?.focus();
     previousPath.current = pathname;
   }, [pathname]);
@@ -29,8 +31,8 @@ export function App() {
     <Route element={<RequireSession />}>
       <Route element={<AppLayout />}>
         <Route index element={<WorkspacePage />} />
-        <Route path="cases/new" element={<PendingPage kind="case" />} />
-        <Route path="cases/:caseId" element={<PendingPage kind="case" />} />
+        <Route path="cases/new" element={<NewCasePage />} />
+        <Route path="cases/:caseId" element={<CasePage key={pathname} />} />
         <Route path="history" element={<PendingPage kind="history" />} />
       </Route>
     </Route>

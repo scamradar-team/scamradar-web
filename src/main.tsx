@@ -8,6 +8,7 @@ import { SessionProvider } from './session/SessionProvider';
 import './styles/base.css';
 import './styles/access.css';
 import './styles/workspace.css';
+import './styles/cases.css';
 
 const root = createRoot(document.getElementById('root')!);
 try {

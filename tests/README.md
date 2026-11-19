@@ -26,3 +26,6 @@ Los callbacks de prueba reciben los casos indicados y hacen aserciones; no
 exportan servicios. Todos los accesos exitosos de pruebas usan datos ficticios.
 Estos dobles no demuestran integración real con el BFF o cuentas. Ningún doble
 se importa desde la aplicación y no existe un modo de acceso simulado en producción.
+
+`cases/` documenta y prueba el formulario, sus operaciones Apollo, resultados
+y recuperación de errores usando dobles de transporte identificados.

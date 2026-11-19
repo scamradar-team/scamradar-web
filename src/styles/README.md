@@ -10,3 +10,7 @@
 Importados por `main.tsx`; las clases conectan componentes y páginas sin recursos
 remotos. Contraste, ayudas de formulario y foco son parte de la interfaz base.
 Se respeta la preferencia de movimiento reducido.
+
+- `cases.css`: formulario de oferta, dos columnas de contenido/guía y resultado,
+  puntuación/bandas, texto de referencia y acciones. Adapta las columnas a pantallas
+  pequeñas y permite partir IDs/URL largos; conserva tema y foco compartidos.
