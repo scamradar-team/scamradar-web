@@ -16,7 +16,7 @@ lógica de aplicación para aumentar cobertura.
   omisión de cookies, ausencia de caché, sesiones ausentes y errores parciales.
 - `access.test.tsx`: validación/foco, confirmación, teclado/Enter, visibilidad de
   contraseña, carga, errores saneados, bloqueo de duplicados y cambio de formulario.
-- `navigation.test.tsx`: entrada, rutas pendientes, foco/título, salida local,
+- `navigation.test.tsx`: entrada, historial y rutas privadas, foco/título, salida local,
   falta de sesión, red fallida y respuesta tardía de un formulario abandonado.
 - `session.test.tsx`: `SessionProbe({expiresAt?})` prueba el proveedor mediante
   una interacción local; comprueba expiración, fechas inválidas, desmontaje y
@@ -29,3 +29,22 @@ se importa desde la aplicación y no existe un modo de acceso simulado en produc
 
 `cases/` documenta y prueba el formulario, sus operaciones Apollo, resultados
 y recuperación de errores usando dobles de transporte identificados.
+
+`tracking/` prueba normalización de hostnames sin URL, variables de las cinco
+operaciones, estados vacíos/error/reintento, mutaciones de seguimiento y lectura
+de avisos con dominio nullable. No sustituye la integración contra servicios reales.
+
+
+`reports/` usa MockedProvider con operaciones y variables explícitas para probar
+validaciones, permisos de interfaz, estados de reporte y conflictos de revisión.
+
+
+
+
+`investigations/` usa MockedProvider para comprobar estados, informes, claves
+idempotentes, errores y activación del polling de cinco segundos. La visibilidad
+del documento se prueba por separado en el hook compartido.
+
+`journey/` comprueba evidencias, navegación de historial, visibilidad/errores del
+polling y referencias de investigación aisladas por sesión. La verificación real
+por navegador y los resultados Docker están en docs/README.md.

@@ -9,9 +9,13 @@ it('redirige rutas privadas al acceso sin consultar recursos', () => {
   expect(fetcher).not.toHaveBeenCalled();
 });
 
-it('entra al contenedor, navega rutas pendientes y sale sin persistir credenciales', async () => {
+it('entra al contenedor, navega el historial privado y sale sin persistir credenciales', async () => {
   const user = userEvent.setup();
-  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse({ data: { login: sessionFixture() } }));
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (_url, options) => {
+    const operation = JSON.parse(String(options?.body)).operationName;
+    return jsonResponse({ data: operation === 'Login' ? { login: sessionFixture() }
+      : { cases: { nodes: [], pageInfo: { endCursor: null, hasNextPage: false } } } });
+  });
   renderApp('/login', fetcher);
   await user.type(screen.getByLabelText('Correo electrónico'), 'usuario@example.test');
   await user.type(screen.getByLabelText('Contraseña', { exact: true }), 'clave');
@@ -22,10 +26,10 @@ it('entra al contenedor, navega rutas pendientes y sale sin persistir credencial
   expect(document.title).toBe('Nueva oferta · ScamRadar');
   expect(screen.getByRole('main')).toHaveFocus();
   await user.click(screen.getByRole('link', { name: 'Historial' }));
-  expect(screen.getByText(/Todavía no consulta ni muestra casos guardados/)).toBeVisible();
-  await user.click(screen.getByRole('link', { name: /Volver al inicio/ }));
+  expect(await screen.findByText('Todavía no has registrado ofertas.')).toBeVisible();
+  await user.click(screen.getByRole('link', { name: 'Inicio' }));
   expect(screen.getByRole('heading', { name: /Todo empieza/ })).toBeVisible();
-  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(fetcher).toHaveBeenCalledTimes(2);
   expect(localStorage.length).toBe(0);
   expect(sessionStorage.length).toBe(0);
   await user.click(screen.getByRole('button', { name: 'Salir' }));

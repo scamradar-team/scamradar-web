@@ -14,3 +14,10 @@ Se respeta la preferencia de movimiento reducido.
 - `cases.css`: formulario de oferta, dos columnas de contenido/guía y resultado,
   puntuación/bandas, texto de referencia y acciones. Adapta las columnas a pantallas
   pequeñas y permite partir IDs/URL largos; conserva tema y foco compartidos.
+
+`journey.css` extiende la identidad visual existente para historial, evidencias,
+formularios y avisos. Define paneles, estados diferenciados por texto/color,
+retícula adaptable y navegación que admite pantallas pequeñas.
+
+`tracking.css` complementa `journey.css` con columnas, tarjetas y ajustes móviles
+para dominios seguidos y avisos; no reemplaza botones, paneles ni paginación común.

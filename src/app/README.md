@@ -7,8 +7,13 @@
 - `App.tsx`: `App()` retorna las rutas, actualiza el título y enfoca `main` al
   navegar. `RequireSession()` retorna Outlet o redirección a `/login`; es una
   barrera visual y no reemplaza autorización de servidor. Las rutas de caso
-  renderizan NewCasePage/CasePage; historial conserva el aviso pendiente. La página
+  renderizan NewCasePage/CasePage; HistoryPage consulta el historial privado. La página
   del caso se remonta al cambiar su ruta para aislar resultados. Incluye página no encontrada.
 
 Depende de React Router, páginas y componentes. La aplicación requiere router,
 SessionProvider y ApiProvider, compuestos en `src/main.tsx`.
+
+`App.tsx` incorpora /history, /reports/new, /reports/:reportId, /tracking,
+/notifications y /admin/reports. RequireAdministrator evita montar consultas
+administrativas para USER; el BFF conserva la autorización efectiva. Cambios de
+ruta mantienen título y foco en el contenido principal.

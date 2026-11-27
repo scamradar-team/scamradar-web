@@ -16,3 +16,9 @@
 
 Dependen de api/cases, componentes compartidos, Apollo y React Router. No abren
 URL de oferta, implementan JWT ni consultan servicios internos.
+
+`EvidencePanel.tsx`: recibe el análisis y presenta umbrales, versiones, pesos,
+identificadores y extractos como texto, sin ejecutar contenido de la oferta.
+`DomainReportsPanel.tsx`: recibe dominio y consulta antecedentes paginados por
+GraphQL. Distingue pendientes no verificados, validados y descartados; ofrece alta
+de reporte con el dominio preseleccionado. Error y vacío son estados diferentes.

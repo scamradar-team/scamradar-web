@@ -11,3 +11,12 @@
 
 Dependencias: React, React Router, sesión y clases de `styles`. No realizan
 solicitudes ni validan credenciales o propiedad de recursos.
+
+`Journey.tsx`: `PageHeading(eyebrow,title,description?)` presenta la cabecera;
+`QueryState(loading,error,onRetry?)` muestra carga o error saneado con reconsulta;
+`Pager(hasNextPage,canPrevious,onNext,onPrevious)` presenta navegación accesible.
+`AppLayout` incorpora reportes, seguimiento y avisos; solo ADMIN ve Revisión.
+
+AppLayout monta InvestigationMemoryProvider alrededor del contenedor autenticado;
+las referencias de trabajos se conservan al cambiar de vista y se eliminan cuando
+el contenedor se desmonta al terminar la sesión.
