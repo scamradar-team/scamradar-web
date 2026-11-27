@@ -1,0 +1,32 @@
+.journey-page { padding: 48px 0 64px; }
+.journey-heading { max-width: 750px; margin-bottom: 30px; }
+.journey-heading h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 50px); letter-spacing: -1px; margin: 14px 0; }
+.journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.panel { min-width: 0; border: 1px solid #d4dcd0; border-radius: 8px; padding: 24px; margin: 24px 0; background: #fdfcf8; }
+.panel h2 { overflow-wrap: anywhere; font-size: 23px; margin-bottom: 16px; }
+.panel h3 { font-size: 16px; font-weight: 600; margin: 14px 0 8px; }
+.panel p, .card-list p { line-height: 1.7; margin: 10px 0; overflow-wrap: anywhere; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.card-list { list-style: none; padding: 0; margin: 20px 0; }
+.card-list > li { padding: 18px 0; border-bottom: 1px solid #d4dcd0; overflow-wrap: anywhere; }
+.card-list > li.panel { padding: 24px; }
+.badge { display: inline-block; padding: 5px 9px; border-radius: 3px; background: #e7ede7; font-size: 12px; font-weight: 600; }
+.badge-pending { background: #f1e7d9; color: #765123; }
+.badge-validated { background: #dcece0; color: #235539; }
+.badge-discarded { background: #e8e8e8; color: #484848; }
+.notice { border-left: 3px solid #b94f2d; padding: 15px 20px; margin: 24px 0; line-height: 1.7; background: #f3eee6; }
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 24px 0; }
+.field-stack { display: grid; gap: 12px; max-width: 680px; }
+.field-stack label { font-size: 14px; font-weight: 600; }
+.field-stack input, .field-stack textarea, .field-stack select, .panel textarea, .panel select { width: 100%; font: inherit; padding: 12px; border: 1px solid #9aaa9e; background: #fffefb; border-radius: 4px; color: #183b37; }
+.field-stack textarea, .panel textarea { min-height: 140px; resize: vertical; }
+.untrusted-copy { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid #b6c7b9; padding-left: 16px; margin: 18px 0; }
+.app-header nav { flex-wrap: wrap; gap: 16px; }
+.app-header { flex-wrap: wrap; gap: 22px; }
+@media (max-width: 800px) {
+  .journey-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .panel { padding: 18px; }
+  .app-header nav { justify-content: flex-start; }
+}
+
+.report-copy { white-space: pre-wrap; overflow-wrap: anywhere; }

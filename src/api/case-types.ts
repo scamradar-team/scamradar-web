@@ -7,6 +7,8 @@ export interface CaseSummary {
 export interface InitialAnalysis {
   id: string; caseId: string; score: number; band: 'LOW' | 'MEDIUM' | 'HIGH';
   rulesVersion: string; completedAt: string;
-  activatedRules: { id: string; description: string }[];
+  activatedRules: { id: string; description: string; version: string; weight: number; evidenceIds: string[] }[];
+  thresholds: { mediumFrom: number; highFrom: number };
+  evidence: { id: string; ruleId: string; description: string; excerpt: string | null }[];
 }
 export interface CaseResult { case: CaseSummary; analysis: InitialAnalysis | null }

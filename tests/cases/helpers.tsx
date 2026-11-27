@@ -12,7 +12,7 @@ export const resultFixture: CaseResult = {
   case: { id: 'case-test', offerText: 'Oferta de prueba', declaredSeller: 'Vendedor de prueba', offerUrl: null,
     domain: null, status: 'COMPLETED', createdAt: '2026-11-16T12:00:00Z', updatedAt: '2026-11-16T12:00:00Z' },
   analysis: { id: 'analysis-test', caseId: 'case-test', score: 0, band: 'LOW', rulesVersion: 'v1.0',
-    completedAt: '2026-11-16T12:00:00Z', activatedRules: [] },
+    completedAt: '2026-11-16T12:00:00Z', activatedRules: [], evidence: [], thresholds: { mediumFrom: 40, highFrom: 70 } },
 };
 function AuthenticatedApp() {
   const { session, startSession } = useSession();

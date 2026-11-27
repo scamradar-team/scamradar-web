@@ -10,7 +10,7 @@ it('presenta carga mientras consulta un caso', () => {
 });
 it('muestra resultado, reglas y enlace como texto sin abrir la oferta', async () => {
   const data = { case: { ...resultFixture.case, offerText: '<script>alert(1)</script>', offerUrl: 'https://example.test/oferta' },
-    analysis: { ...resultFixture.analysis!, score: 70, band: 'HIGH', activatedRules: [{ id: 'r', description: 'Solicitud de credenciales.' }] } };
+    analysis: { ...resultFixture.analysis!, score: 70, band: 'HIGH', activatedRules: [{ id: 'r', description: 'Solicitud de credenciales.', version: '1', weight: 70, evidenceIds: [] }] } };
   renderCaseApp('/cases/case-test', vi.fn<typeof fetch>().mockResolvedValue(jsonResponse({ data })));
   expect(await screen.findByText('Señales altas')).toBeVisible();
   expect(screen.getByText('70')).toBeVisible();

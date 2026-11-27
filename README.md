@@ -5,9 +5,9 @@ Interfaz web desarrollada con React y TypeScript.
 Incluye navegación, formularios de registro/inicio de sesión, cliente Apollo y
 contenedor inicial. Se comunica exclusivamente con el BFF mediante GraphQL.
 
-Incluye sesiones reales y creación/consulta de casos privados mediante Apollo.
-Muestra identificador y resultado inicial recibido del servicio de análisis.
-El historial conserva su aviso pendiente.
+Incluye acceso, historial y detalle privados con evidencias, antecedentes, reportes,
+revisión administrativa, seguimiento, avisos e investigación sin chat mediante Apollo.
+La puntuación y las decisiones pertenecen a los servicios; el navegador las presenta.
 
 ## Arranque con Docker
 
@@ -55,8 +55,8 @@ un proxy del despliegue, no incluido aquí. Vite integra Tailwind CSS.
 
 ## Contrato y sesión
 
-Las mutaciones `Login(input: LoginInput!)` y `Register(input: RegisterInput!)`
-consumen el contrato GraphQL v1 definido en `scamradar-bff/contracts`. Ambas
+Los campos `login(input: LoginInput!)` y `register(input: RegisterInput!)`
+consumen el contrato GraphQL 2.0.0 definido en `scamradar-bff/contracts`. Ambas
 solicitan `accessToken`, `expiresAt` y `account { id email role }`.
 Registro envía solo correo y contraseña; la confirmación no sale del formulario.
 No se envía propietario ni rol elegido por el cliente.
@@ -70,13 +70,16 @@ al BFF y a los servicios. Apollo no conserva resultados de acceso en caché.
 
 Rutas públicas: `/login`, `/register`. Contenedor con sesión: `/`.
 Rutas de casos: `/cases/new` registra una oferta; `/cases/:caseId` recupera el
-caso y resultado. `/history` conserva el aviso pendiente. No se implementan cuentas
-ni reglas de riesgo en el navegador.
+caso, resultado y evidencias. `/history` consulta casos propios paginados.
+`/reports/new` y `/reports/:reportId` crean y consultan reportes; `/admin/reports`
+permite revisión con motivo y versión para ADMIN. `/tracking` y `/notifications`
+conectan seguimiento y avisos. No se implementan cuentas ni reglas de riesgo en el navegador.
+La guía del recorrido y sus verificaciones está en [docs](docs/README.md).
 
 El formulario envía offerText, declaredSeller y offerUrl opcional mediante
 CreateCaseInput. Tras confirmar el ID, consulta case(id) y analysis(caseId).
-La URL se muestra como texto; nunca se visita. La recuperación de errores de
-consulta es manual; una creación incierta no se reintenta automáticamente.
+La URL se muestra como texto; nunca se visita. Las consultas periódicas se pausan en segundo plano, al salir, ante errores o
+al alcanzar estados terminales. La recuperación de errores de consulta es manual; una creación incierta no se reintenta automáticamente.
 Operaciones tipadas y campos: `src/api/cases.ts` y `src/api/README.md`.
 
 Para el recorrido real, configurar VITE_GRAPHQL_URL con la URL del BFF y permitir
@@ -88,3 +91,12 @@ seguridad. También se comprobó teclado y vista de 320 px sin desbordamiento.
 La validación Docker aprobó 74 pruebas, compilación y 97,43 % de líneas cubiertas.
 
 Se conserva la licencia MIT. No se agregan fuentes, imágenes o servicios externos.
+
+## Recorrido completo · SR-T013
+
+Verificación del 27 de noviembre de 2026: 114 pruebas aprobadas en Docker,
+compilación correcta y cobertura de líneas del 94,03 %. Las 18 operaciones Apollo
+se validaron contra el esquema real del BFF. En navegador se comprobó el recorrido
+con análisis, reportes, tracking, investigador, RabbitMQ y tres PostgreSQL reales;
+solo el proveedor del modelo fue simulado de forma identificada para provocar
+fallo y recuperación. Detalles, navegación y reproducción en [docs](docs/README.md).

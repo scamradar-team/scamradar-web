@@ -1,0 +1,24 @@
+.tracking-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: 28px; align-items: start; }
+.tracking-form { display: grid; gap: 13px; }
+.tracking-form > p { color: #59655f; font-size: 13px; line-height: 1.7; }
+.tracking-form label { font-size: 13px; font-weight: 600; }
+.tracking-form input { border: 1px solid #9faea3; border-radius: 4px; background: #fff; padding: 12px; color: #183b37; }
+.tracking-form input[aria-invalid='true'] { border-color: #a1392e; }
+.tracking-form .button { margin-top: 4px; }
+.tracking-results { display: grid; gap: 16px; min-width: 0; }
+.tracking-card, .notification-card { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.tracking-card > div, .notification-copy { display: grid; gap: 8px; min-width: 0; }
+.tracking-card strong, .notification-card strong { overflow-wrap: anywhere; }
+.tracking-card time, .notification-card time { color: #647067; font-size: 11px; }
+.notification-panel { display: grid; gap: 22px; }
+.notification-section + .notification-section { border-top: 1px solid #d7ddd2; padding-top: 20px; }
+.notification-card { align-items: flex-start; }
+.notification-copy > p { font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.notification-card .button { flex: 0 0 auto; }
+.empty-state { color: #59655f; font-size: 14px; line-height: 1.7; padding: 20px 0 5px; }
+.notice-error { color: #842d25; }
+.notice-success { color: #28513a; }
+@media (max-width: 800px) {
+  .tracking-layout { grid-template-columns: minmax(0, 1fr); }
+  .tracking-card, .notification-card { align-items: flex-start; flex-direction: column; }
+}

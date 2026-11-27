@@ -11,7 +11,9 @@ export const GET_CASE_RESULT: TypedDocumentNode<CaseResult, { id: string }> = gq
     case(id: $id) { id offerText declaredSeller offerUrl domain status createdAt updatedAt }
     analysis(caseId: $id) {
       id caseId score band rulesVersion completedAt
-      activatedRules { id description }
+      thresholds { mediumFrom highFrom }
+      activatedRules { id description version weight evidenceIds }
+      evidence { id ruleId description excerpt }
     }
   }
 `;
