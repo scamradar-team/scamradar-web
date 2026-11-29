@@ -61,6 +61,9 @@ Los errores del servidor se traducen sin mostrar detalles internos.
 
 ## Reproducción
 
+La [regresión SR-T020](../tests/e2e/README.md) automatiza este recorrido y el
+reintento de investigación con Chromium en el entorno descartable de kind.
+
 Con un BFF que incluya los adaptadores de historial, reportes, seguimiento e
 investigación, configurar VITE_GRAPHQL_URL y permitir el origen web en CORS_ORIGINS.
 El navegador solo necesita acceso al endpoint GraphQL. Las instrucciones de
