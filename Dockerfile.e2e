@@ -1,0 +1,12 @@
+FROM node:24.16.0-bookworm-slim AS node
+
+FROM mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+COPY --from=node /usr/local/ /usr/local/
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY playwright.config.ts tsconfig.json tsconfig.e2e.json ./
+COPY tests/e2e/ ./tests/e2e/
+RUN npm run test:e2e:typecheck && install -d -o pwuser -g pwuser /app/test-results
+USER pwuser
+CMD ["npm", "run", "test:e2e"]

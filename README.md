@@ -30,24 +30,55 @@ Usar HTTPS en despliegue; las variables `VITE_*` son públicas y nunca llevan se
 
 ```bash
 docker build --target validation -t scamradar-web-validation .
+docker build --target runtime --tag scamradar-web:runtime .
 ```
 
-La construcción ejecuta Vitest/Testing Library con cobertura mínima del 60 % en
-todas las métricas y compila TypeScript/Vite. Las pruebas usan dobles de transporte
-identificados en `tests`; no demuestran integración real. No hay dobles en la aplicación.
+`validation` ejecuta Vitest/Testing Library, exige un 60 % de cobertura en
+sentencias, ramas, funciones y líneas y compila TypeScript/Vite. Las pruebas
+unitarias usan dobles de transporte identificados en `tests`. GitHub Actions
+construye ambos targets y valida Nginx con el [pipeline web](.github/workflows/README.md).
 
-Alternativa con Node.js 24: `npm ci`, `npm run dev`, `npm run test:coverage` y
-`npm run build`. `npm run preview` sirve el compilado para revisión local.
-Sin variable de entorno, el cliente usa `/graphql` en el mismo origen; requiere
-un proxy del despliegue, no incluido aquí. Vite integra Tailwind CSS.
+Con Node.js 24, ejecutar `npm ci`, `npm run test:coverage` y `npm run build`.
+`npm run preview` sirve el compilado para revisión local. La
+[regresión Playwright](tests/e2e/README.md) se ejecuta con los servicios reales
+del despliegue descartable de kind y un fixture explícito del proveedor externo
+del investigador.
+
+### Imagen de producción
+
+`runtime` sirve el compilado con Nginx sin privilegios en el puerto 8080. El
+cliente usa `/graphql` por defecto. La entrada del despliegue debe enviar esa
+ruta al BFF. Si el BFF tiene un origen propio, pasar su URL con
+`--build-arg VITE_GRAPHQL_URL=...` y configurar el origen web en el CORS del BFF.
+El [servidor estático](nginx/README.md) documenta las rutas y cabeceras.
+
+### Verificación local del 29 de noviembre de 2026
+
+Los targets de validación y producción y la imagen de Playwright se construyeron
+con Docker. Vitest aprobó 114 pruebas en 17 archivos. Cobertura global del 92,50 %
+en sentencias, 88,62 % en ramas, 86,85 % en funciones y 94,03 % en líneas.
+Una prueba fallida y umbrales temporales de 100 % produjeron código de salida 1
+en contenedores descartables. El servidor estático respondió en rutas internas
+y devolvió 404 para un asset ausente. Chromium arrancó en la imagen de pruebas y
+detectó los dos escenarios con `--list`.
+
+En kind, Chromium aprobó ambos escenarios en 18,7 s. El primero comprobó fallo
+controlado del proveedor, conservación del análisis y reintento del mismo
+trabajo. El segundo comprobó acceso, resultado, reporte, moderación con motivo,
+aviso leído e informe de investigación con el reporte validado. El entorno usó
+los servicios, transportes y bases reales. El proveedor externo del investigador
+se sustituyó por el fixture documentado.
 
 ## Archivos y estructura
 
 - `index.html`: documento raíz en español y metadatos de acceso.
 - `package.json` / `package-lock.json`: tareas, dependencias y versiones resueltas.
-- `tsconfig.json`: tipado estricto de componentes, configuración y pruebas.
+- `tsconfig.json`: tipado estricto de componentes, configuración y pruebas unitarias.
+- `tsconfig.e2e.json`: tipado separado para Playwright.
 - `vite.config.ts`: React, Tailwind, entorno de pruebas y umbral de cobertura.
-- `Dockerfile`: targets de desarrollo y validación; no configura publicación.
+- `playwright.config.ts`: entorno Chromium, tiempos límite y capturas de fallo.
+- `Dockerfile`: targets de desarrollo, validación, compilación e imagen estática.
+- `Dockerfile.e2e`: imagen del ejecutor de Playwright con Chromium y Node.js 24.
 - `compose.yaml`: arranque del frontend; `.dockerignore` limita el contexto.
 - `.env.example`: única variable pública, URL GraphQL.
 - [src](src/README.md): aplicación y separación de responsabilidades.
@@ -90,7 +121,11 @@ resultado 40/MEDIUM, nueva consulta del mismo ID y caso 0/LOW con advertencia de
 seguridad. También se comprobó teclado y vista de 320 px sin desbordamiento.
 La validación Docker aprobó 74 pruebas, compilación y 97,43 % de líneas cubiertas.
 
-Se conserva la licencia MIT. No se agregan fuentes, imágenes o servicios externos.
+El código del proyecto conserva su [licencia MIT](LICENSE). La dependencia de
+pruebas `@playwright/test` usa Apache-2.0. La imagen de pruebas conserva los
+archivos `LICENSE` y `NOTICE` del paquete y los avisos incluidos con Chromium.
+La imagen web conserva los avisos de la distribución base de Nginx. No se agregan
+fuentes, imágenes o servicios externos.
 
 ## Recorrido completo · SR-T013
 

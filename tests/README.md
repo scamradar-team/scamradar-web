@@ -48,3 +48,7 @@ del documento se prueba por separado en el hook compartido.
 `journey/` comprueba evidencias, navegación de historial, visibilidad/errores del
 polling y referencias de investigación aisladas por sesión. La verificación real
 por navegador y los resultados Docker están en docs/README.md.
+
+[`e2e/`](e2e/README.md) contiene la regresión automatizada en Chromium para el
+despliegue descartable de kind. Playwright ejecuta estas pruebas y Vitest cubre
+los archivos de `src` con la suite unitaria.
